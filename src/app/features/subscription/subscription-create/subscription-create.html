@@ -1,0 +1,58 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="row m-0">
+  <div class="col-6">
+    <app-input-form 
+      titleInput="Nama Role" 
+      [required]="true" 
+      placeholder="Masukkan nama subscription plan"
+      type="text" 
+      [errorMessage]="'Isi nama subscription plan terlebih dahulu'"
+      [inputControl]="form.controls.nama"
+    ></app-input-form>
+    <app-input-form 
+      titleInput="Harga" 
+      [required]="true" 
+      placeholder="Masukkan harga subscription plan"
+      [returnNumber]="true"
+      [errorMessage]="'Isi harga subscription plan terlebih dahulu'"
+      [inputControl]="form.controls.harga"
+    ></app-input-form>
+    <app-input-form 
+      titleInput="Masa Aktif" 
+      [required]="true" 
+      placeholder="Masukkan masa aktif subscription plan"
+      [returnNumber]="true"
+      [errorMessage]="'Isi harga subscription plan terlebih dahulu'"
+      [inputControl]="form.controls.masaAktif"
+    ></app-input-form>
+    <!-- <app-toggle-status
+      label="Trial"
+      [labelCheckbox]="fC['isTrial'].value ? 'Aktif' : 'Tidak Aktif'"
+      [isMandatory]="true"
+      [isChecked]="fC['isTrial'].value"
+      (click)="form.markAsDirty()"
+      (change)="fC['isTrial'].setValue($event)"
+      [idToggle]="'statusToggle'"
+    ></app-toggle-status> -->
+    <app-toggle-status
+      label="Trial"
+      idToggle="statusToggle"
+      [isMandatory]="true"
+      [labelCheckbox]="fC['isTrial'].value ? 'Aktif' : 'Tidak Aktif'"
+      [isChecked]="fC['isTrial'].value"
+      (isCheckedChange)="fC['isTrial'].setValue($event); form.markAsDirty()"
+    />
+    <app-input-form 
+      titleInput="Deskripsi"
+      placeholder="Masukkan deskripsi"
+      type="text" 
+      [inputControl]="form.controls.deskripsi"
+    ></app-input-form>
+    <app-button 
+      class="my-1 mx-1" 
+      [disabled]="!form.valid" 
+      [label]="'Simpan'" 
+      [type]="'submit'"
+      [fillButton]="'primary'"
+    ></app-button>
+  </div>
+</form>

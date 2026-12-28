@@ -16,5 +16,10 @@ export const routes: Routes = [
         path: 'tenant',
         component: LoadingLayout,
         loadChildren: () => import('./features/tenant/tenant.routes').then(m => m.routes)
+    },
+    {
+        path: 'subscription',
+        component: LoadingLayout,
+        loadChildren: () => import('./features/subscription/subscription.routes').then(m => m.routes)
     }
 ];

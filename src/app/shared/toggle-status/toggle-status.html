@@ -1,0 +1,28 @@
+<div class="mb-cos">
+  <div class="form-group">
+    <label class="form-control-label d-flex">
+      <p class="text-capitalize font-14 fw-semi-bold mt-0 mb-1 me-1 title-cos">{{ label() }}</p>
+      @if (isMandatory()) {
+        <span class="text-danger">*</span>
+      }
+    </label>
+
+    <div class="d-flex align-items-center mt-1">
+      <input
+        class="form-check-input"
+        type="checkbox"
+        data-switch="success"
+        [id]="idToggle()"
+        [checked]="isChecked()"
+        [disabled]="disabled()"
+        (change)="toggleCheckbox()"
+      />
+      <label class="form-check-label" [for]="idToggle()"></label>
+      <label class="form-check-label ms-1">{{ labelCheckbox() }}</label>
+    </div>
+  </div>
+
+  @if (showDesc()) {
+    <p class="text-muted font-12 mt-1 fw-light">{{ desc() }}</p>
+  }
+</div>

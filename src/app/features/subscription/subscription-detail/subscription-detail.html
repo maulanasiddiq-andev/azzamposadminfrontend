@@ -1,0 +1,14 @@
+@if (subscription() != null) {
+  <div class="row m-0">
+    <div class="col-6 pt-2">
+      <app-info-item [title]="'Nama'" [value]="subscription()?.nama"></app-info-item>
+      <app-info-item [title]="'Harga'" [value]="'Rp ' + subscription()?.harga"></app-info-item>
+      <app-info-item [title]="'Masa Aktif'" [value]="subscription()?.harga + ' hari'"></app-info-item>
+      <app-info-item-toggle [title]="'Paket Trial'" [value]="subscription()?.isTrial"></app-info-item-toggle>
+    </div>
+
+    <div class="col-6 pt-2">
+      
+    </div>
+  </div>
+}
