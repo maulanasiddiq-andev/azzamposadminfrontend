@@ -1,0 +1,36 @@
+<app-loading />
+
+<app-auth-card heading="Masuk" subtitle="Gunakan akun admin Anda">
+  <app-alert-message [message]="errorMessage()" />
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <app-input-form
+      titleInput="Username"
+      name="username"
+      type="text"
+      autoComplete="username"
+      placeholder="Masukkan username"
+      errorMessage="Isi username terlebih dahulu"
+      [required]="true"
+      [inputControl]="form.controls.username"
+    />
+    <app-input-form
+      titleInput="Password"
+      name="password"
+      type="password"
+      autoComplete="current-password"
+      placeholder="Masukkan password"
+      errorMessage="Isi password terlebih dahulu"
+      [required]="true"
+      [buttonShowPassword]="true"
+      [inputControl]="form.controls.password"
+    />
+    <app-button
+      type="submit"
+      fillButton="primary"
+      [label]="submitting() ? 'Memproses…' : 'Masuk'"
+      [fullWidth]="true"
+      [disabled]="submitting()"
+    />
+  </form>
+</app-auth-card>
