@@ -1,0 +1,72 @@
+.dataTables_wrapper {
+  overflow: hidden;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-lg);
+  box-shadow: var(--app-shadow);
+}
+
+.ngx-datatable.bootstrap.material {
+  background: var(--app-surface);
+  box-shadow: none;
+
+  .datatable-header {
+    background: var(--app-primary-soft);
+    border-bottom: 1px solid var(--app-border);
+  }
+  .datatable-header-cell {
+    display: flex;
+    align-items: center;
+    color: var(--app-text);
+    white-space: pre-wrap;
+  }
+  .datatable-header-cell-template-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: inherit;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .sort-btn { display: flex; align-items: center; justify-content: center; cursor: pointer; }
+
+  .datatable-body-row,
+  .datatable-body-row.datatable-row-even {
+    background: var(--app-surface);
+    border-top: 1px solid var(--app-border);
+  }
+  .datatable-body-row:hover { background: #f3faf8; }
+  .datatable-body-row > div { position: relative; z-index: 1; }
+  .datatable-body-cell-label { height: 100%; }
+  .datatable-row-detail { overflow-y: visible; background: var(--app-surface); }
+
+  .datatable-footer {
+    background: var(--app-surface);
+    border-top: 1px solid var(--app-border);
+    color: var(--app-muted);
+    font-size: 13px;
+  }
+  .datatable-pager ul li { display: flex; align-items: center; }
+  .datatable-pager ul li a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    color: var(--app-text);
+  }
+  .datatable-pager ul li:not(.disabled).active a,
+  .datatable-pager ul li:not(.disabled):hover a {
+    background: var(--app-primary);
+    color: #fff;
+  }
+}
+
+@media (max-width: 980px) {
+  .ngx-datatable.bootstrap.material .datatable-footer {
+    overflow: visible;
+    justify-content: center;
+    padding-block: 12px;
+  }
+}
