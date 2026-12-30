@@ -1,0 +1,73 @@
+<header class="bar">
+  <div class="inner">
+    <button type="button" class="burger" aria-label="Menu"
+      [attr.aria-expanded]="mobileOpen()" (click)="toggleMobile()">
+      <i [class]="mobileOpen() ? 'ri-close-line' : 'ri-menu-line'"></i>
+    </button>
+
+    <a class="brand" [routerLink]="brandLink()">
+      <span class="brand-mark"><i [class]="brandIcon()"></i></span>
+      <span class="brand-name">{{ brandName() }}</span>
+    </a>
+
+    <nav class="menu" [class.open]="mobileOpen()" aria-label="Main">
+      @for (item of visibleItems(); track item.label) {
+        @if (item.children) {
+          <!-- routerLinkActive here highlights the parent when a child is active -->
+          <div class="group" routerLinkActive="active">
+            <button type="button" class="item" [attr.aria-expanded]="openMenu() === item.label"
+              (click)="toggle(item.label)">
+              @if (item.icon) { <i [class]="item.icon"></i> }
+              <span>{{ item.label }}</span>
+              <i class="ri-arrow-down-s-line chevron"></i>
+            </button>
+            <div class="panel" [class.show]="openMenu() === item.label">
+              @for (child of item.children; track child.label) {
+                <a class="entry" [routerLink]="child.link" routerLinkActive="active">
+                  @if (child.icon) { <i [class]="child.icon"></i> }
+                  {{ child.label }}
+                </a>
+              }
+            </div>
+          </div>
+        } @else {
+          <a class="item" [routerLink]="item.link" routerLinkActive="active">
+            @if (item.icon) { <i [class]="item.icon"></i> }
+            <span>{{ item.label }}</span>
+          </a>
+        }
+      }
+    </nav>
+
+    <div class="user">
+      <button type="button" class="user-button" [attr.aria-expanded]="openMenu() === 'user'"
+        aria-label="Account menu" (click)="toggle('user')">
+        <span class="avatar">{{ initials }}</span>
+        <span class="who">
+          <span class="name">{{ fullName }}</span>
+          @if (userSubtitle()) { <span class="sub">{{ userSubtitle() }}</span> }
+        </span>
+        <i class="ri-arrow-down-s-line chevron"></i>
+      </button>
+
+      <div class="panel panel-end" [class.show]="openMenu() === 'user'">
+        <div class="identity">
+          <span class="avatar">{{ initials }}</span>
+          <div class="who-full">
+            <div class="name">{{ fullName }}</div>
+            @if (userSubtitle()) { <div class="sub">{{ userSubtitle() }}</div> }
+          </div>
+        </div>
+        @for (link of profileLinks(); track link.label) {
+          <a class="entry" [routerLink]="link.link">
+            @if (link.icon) { <i [class]="link.icon"></i> }
+            {{ link.label }}
+          </a>
+        }
+        <button type="button" class="entry danger" (click)="logout()">
+          <i class="ri-logout-box-r-line"></i> Log out
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
