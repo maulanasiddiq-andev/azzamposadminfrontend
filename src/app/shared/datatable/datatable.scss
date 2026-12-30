@@ -134,3 +134,15 @@ datatable-pager.datatable-pager {
 .cursor-pointer {
   cursor: pointer;
 }
+
+.pagination {
+  --bs-pagination-color: var(--app-primary);
+  --bs-pagination-hover-color: var(--app-primary-hover);
+  --bs-pagination-active-bg: var(--app-primary);
+  --bs-pagination-active-border-color: var(--app-primary);
+}
+
+::ng-deep .ngx-datatable .datatable-footer .datatable-footer-inner {
+  height: auto !important;
+  min-height: 50px;
+}

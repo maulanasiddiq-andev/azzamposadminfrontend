@@ -387,21 +387,19 @@
         ngx-datatable-footer-template
         let-rowCount="rowCount"
         let-pageSize="pageSize"
-        let-selectedCount="selectedCount"
         let-curPage="curPage"
-        let-offset="offset"
       >
         @if (isShowHeader()) {
-          <div class="custom-datatable-footer d-flex">
-            <div class="custom-datatable-footer-paginator d-flex flex-wrap justify-content-end">
+          <div class="custom-datatable-footer d-flex w-100">
+            <div class="custom-datatable-footer-paginator d-flex flex-wrap align-items-center px-3 py-2">
+              <!-- left: items per page -->
               <div class="d-flex flex-wrap justify-content-center">
                 <div class="d-flex align-items-center">
-                  <label class="d-block fw-normal" for="entries">Items per page:</label>
+                  <label class="d-block fw-normal mb-0" for="entries">Items per page:</label>
                   <select
                     id="entries"
                     style="width: fit-content"
                     name="datatable_length"
-                    aria-controls="datatable"
                     class="form-control form-control-sm mx-2"
                     (change)="onEntriesChange($event)"
                   >
@@ -412,24 +410,55 @@
                 </div>
                 <div class="page-count d-flex justify-content-center align-items-center">
                   <span>
-                    {{ (curPage - 1) * pageSize + 1 }} -
-                    {{
-                      rowCount < entries()
-                        ? curPage * rowCount
-                        : curPage * entries() < rowCount
-                        ? curPage * entries()
-                        : rowCount
-                    }}
+                    {{ rowCount ? (curPage - 1) * pageSize + 1 : 0 }} -
+                    {{ curPage * pageSize < rowCount ? curPage * pageSize : rowCount }}
                     of {{ rowCount?.toLocaleString() }}
                   </span>
                 </div>
               </div>
-              <ngx-datatable-pager
-                style="flex: 1 1 auto"
-                [hidden]="!(rowCount / pageSize > 1)"
-                [hidden]="!(rowCount / pageSize > 1)"
-                /* (change)="tableData.onFooterPage($event)" */
-              />
+
+              <!-- right: pagination buttons -->
+              @if (paginationData().count > 0) {
+                <nav class="ms-lg-auto" aria-label="Pagination">
+                  <ul class="pagination pagination-sm flex-wrap justify-content-center mb-0">
+                    <li class="page-item" [class.disabled]="currentPage() === 1">
+                      <button type="button" class="page-link" aria-label="First page"
+                        [disabled]="currentPage() === 1" (click)="goToPage(1)">
+                        <i class="bi bi-chevron-double-left"></i>
+                      </button>
+                    </li>
+                    <li class="page-item" [class.disabled]="currentPage() === 1">
+                      <button type="button" class="page-link" aria-label="Previous page"
+                        [disabled]="currentPage() === 1" (click)="goToPage(currentPage() - 1)">
+                        <i class="bi bi-chevron-left"></i>
+                      </button>
+                    </li>
+
+                    @for (page of pageNumbers(); track page) {
+                      <li class="page-item" [class.active]="page === currentPage()">
+                        <button type="button" class="page-link"
+                          [attr.aria-current]="page === currentPage() ? 'page' : null"
+                          (click)="goToPage(page)">
+                          {{ page }}
+                        </button>
+                      </li>
+                    }
+
+                    <li class="page-item" [class.disabled]="currentPage() === totalPages()">
+                      <button type="button" class="page-link" aria-label="Next page"
+                        [disabled]="currentPage() === totalPages()" (click)="goToPage(currentPage() + 1)">
+                        <i class="bi bi-chevron-right"></i>
+                      </button>
+                    </li>
+                    <li class="page-item" [class.disabled]="currentPage() === totalPages()">
+                      <button type="button" class="page-link" aria-label="Last page"
+                        [disabled]="currentPage() === totalPages()" (click)="goToPage(totalPages())">
+                        <i class="bi bi-chevron-double-right"></i>
+                      </button>
+                    </li>
+                  </ul>
+                </nav>
+              }
             </div>
           </div>
         }

@@ -55,6 +55,22 @@ export class Datatable {
   private readonly eventService = inject(EventService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
+  // pagination (offset is the zero-based page index)
+  readonly currentPage = computed(() => this.paginationData().offset + 1);
+
+  readonly totalPages = computed(() => {
+    const { count, pageSize } = this.paginationData();
+    return Math.max(Math.ceil(count / (pageSize || 10)), 1);
+  });
+
+   // at most 5 page numbers, centred on the current page where possible
+  readonly pageNumbers = computed(() => {
+    const total = this.totalPages();
+    const size = Math.min(5, total);
+    const start = Math.max(1, Math.min(this.currentPage() - 2, total - size + 1));
+    return Array.from({ length: size }, (_, i) => start + i);
+  });
+
   // ---- view queries
   readonly tableData = viewChild<NgxDatatable>("tableData");
   readonly stickyTable = viewChild<NgxDatatable>("stickyTable");
@@ -246,6 +262,11 @@ export class Datatable {
   onSetPage(ev: any) {
     this.setPage.emit(ev);
     this.onNavigationChange({ page: ev.offset + 1 });
+  }
+
+  goToPage(page: number) {
+    if (page < 1 || page > this.totalPages() || page === this.currentPage()) return;
+    this.onNavigationChange({ page });
   }
 
   onSearchList(ev: any) {
