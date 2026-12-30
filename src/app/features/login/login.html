@@ -1,4 +1,4 @@
-<app-loading />
+<!-- <app-loading />
 
 <app-auth-card heading="Masuk" subtitle="Gunakan akun admin Anda">
   <app-alert-message [message]="errorMessage()" />
@@ -31,6 +31,43 @@
       [label]="submitting() ? 'Memproses…' : 'Masuk'"
       [fullWidth]="true"
       [disabled]="submitting()"
+    />
+  </form>
+</app-auth-card> -->
+
+@if (loading$ | async) {
+  <app-loading />
+}
+
+<app-auth-card heading="Masuk" subtitle="Gunakan akun admin Anda">
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <app-input-form
+      titleInput="Username"
+      name="username"
+      type="text"
+      autoComplete="username"
+      placeholder="Masukkan username"
+      errorMessage="Isi username terlebih dahulu"
+      [required]="true"
+      [inputControl]="formValues.username"
+    />
+    <app-input-form
+      titleInput="Password"
+      name="password"
+      [type]="hidePassword() ? 'password' : 'text'"
+      autoComplete="current-password"
+      placeholder="Masukkan password"
+      errorMessage="Isi password terlebih dahulu"
+      [required]="true"
+      [buttonShowPassword]="true"
+      [inputControl]="formValues.password"
+    />
+    <app-button
+      type="submit"
+      fillButton="primary"
+      [label]="isBeingLoggedIn() ? 'Memproses…' : 'Masuk'"
+      [fullWidth]="true"
+      [disabled]="isBeingLoggedIn() || !isValidLogin"
     />
   </form>
 </app-auth-card>
