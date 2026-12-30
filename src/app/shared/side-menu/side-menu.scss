@@ -1,0 +1,110 @@
+:host { display: block; }
+
+nav {
+  padding: 8px;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-lg);
+}
+
+button {
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: none;
+  box-shadow: var(--app-focus);
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: var(--app-radius);
+  font-weight: 700;
+  text-align: left;
+
+  &:hover { background: var(--app-bg); }
+}
+
+.chevron { margin-left: auto; transition: transform 0.25s ease; }
+[aria-expanded='true'] > .chevron { transform: rotate(180deg); }
+
+// animating grid rows from 0fr to 1fr gives a smooth "auto height" transition
+.drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  // hidden links must not be reachable with Tab
+  visibility: hidden;
+  transition: grid-template-rows 0.25s ease, opacity 0.25s ease, visibility 0.25s;
+
+  &.open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+.drawer-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.children {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 2px 0 8px 18px;
+  padding-left: 10px;
+  border-left: 1px solid var(--app-border);
+}
+
+.link {
+  padding: 7px 10px;
+  border-radius: var(--app-radius);
+  color: var(--app-muted);
+  text-decoration: none;
+  font-weight: 500;
+
+  &:hover { background: var(--app-bg); color: var(--app-text); }
+
+  &.active {
+    background: var(--app-primary-soft);
+    color: var(--app-primary-hover);
+    font-weight: 700;
+  }
+
+  &.disabled { opacity: 0.45; cursor: default; background: none; }
+}
+
+.mobile-toggle { display: none; }
+
+@media (max-width: 991.98px) {
+  .mobile-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 10px 12px;
+    background: var(--app-surface);
+    border: 1px solid var(--app-border);
+    border-radius: var(--app-radius);
+    font-weight: 700;
+  }
+
+  nav { display: none; margin-top: 8px; }
+  nav.open { display: block; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer,
+  .chevron { transition: none; }
+}

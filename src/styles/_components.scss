@@ -1,0 +1,112 @@
+// Buttons
+.btn {
+  --bs-btn-border-radius: var(--app-radius);
+  --bs-btn-font-weight: 600;
+  min-height: 38px;
+}
+.btn-primary {
+  --bs-btn-bg: var(--app-primary);
+  --bs-btn-border-color: var(--app-primary);
+  --bs-btn-hover-bg: var(--app-primary-hover);
+  --bs-btn-hover-border-color: var(--app-primary-hover);
+  --bs-btn-active-bg: var(--app-primary-hover);
+  --bs-btn-active-border-color: var(--app-primary-hover);
+  --bs-btn-disabled-bg: var(--app-primary);
+  --bs-btn-disabled-border-color: var(--app-primary);
+}
+
+// Forms
+.form-control {
+  min-height: 40px;
+  border-color: var(--app-border);
+  border-radius: var(--app-radius);
+
+  &:focus { border-color: var(--app-primary); box-shadow: var(--app-focus); }
+}
+.form-control-sm { min-height: 32px; }
+.search .form-control { min-height: 0; box-shadow: none !important; }
+.input-group-text {
+  background: var(--app-surface);
+  border-color: var(--app-border);
+  border-radius: var(--app-radius);
+  cursor: pointer;
+}
+.form-check-input:checked { background-color: var(--app-primary); border-color: var(--app-primary); }
+.form-check-input:focus { box-shadow: var(--app-focus); }
+
+// Switch used by app-toggle-status
+.form-check-input[data-switch] {
+  appearance: none;
+  width: 40px;
+  height: 22px;
+  margin: 0 4px 0 0;
+  border: 0;
+  border-radius: 999px;
+  background: #c5d1ce radial-gradient(circle 8px at 11px 50%, #fff 98%, transparent) no-repeat;
+  cursor: pointer;
+
+  &:checked {
+    background: var(--app-primary) radial-gradient(circle 8px at 29px 50%, #fff 98%, transparent) no-repeat;
+  }
+  + label { display: none; }
+}
+
+// Helper classes used in the templates
+.mb-cos { margin-bottom: 16px; }
+.font-12 { font-size: 12px !important; }
+.font-13 { font-size: 13px !important; }
+.font-14 { font-size: 14px !important; }
+.fw-semi-bold { font-weight: 600 !important; }
+
+// Read-only detail fields
+.info-column { display: flex; flex-direction: column; width: 100%; }
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--app-border);
+
+  .label { font-size: 12.5px; font-weight: 500; color: var(--app-muted); }
+  .value { font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
+}
+
+.toggle { display: inline-flex; align-self: flex-start; }
+.toggle-input { position: absolute; opacity: 0; width: 0; height: 0; }
+.toggle-slider {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  border-radius: 999px;
+  background: #c5d1ce;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform 0.2s ease;
+  }
+}
+.toggle-input:checked + .toggle-slider { background: var(--app-primary); }
+.toggle-input:checked + .toggle-slider::before { transform: translateX(18px); }
+.toggle-input:disabled + .toggle-slider { opacity: 0.6; cursor: not-allowed; }
+
+// Status badge
+.badge.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.4em 0.85em;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+
+  &::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+}
+.badge.status-active { color: #166534; background: #dcfce7; }
+.badge.status-deleted { color: #9f1239; background: #ffe4e6; }

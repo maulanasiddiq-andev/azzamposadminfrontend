@@ -1,0 +1,28 @@
+// Change colours, radius and font here
+:root {
+  --app-primary: #0f766e;
+  --app-primary-hover: #115e59;
+  --app-primary-soft: #e6f4f2;
+  --app-bg: #f4f7f6;
+  --app-surface: #ffffff;
+  --app-border: #dbe4e2;
+  --app-text: #14231f;
+  --app-muted: #5f716d;
+  --app-danger: #be123c;
+  --app-radius: 10px;
+  --app-radius-lg: 16px;
+  --app-shadow: 0 1px 2px rgb(20 35 31 / 0.06), 0 8px 24px rgb(20 35 31 / 0.05);
+  --app-focus: 0 0 0 3px rgb(15 118 110 / 0.22);
+
+  // Bootstrap overrides
+  --bs-primary: #0f766e;
+  --bs-primary-rgb: 15, 118, 110;
+  --bs-link-color: #0f766e;
+  --bs-link-color-rgb: 15, 118, 110;
+  --bs-link-hover-color-rgb: 17, 94, 89;
+  --bs-body-bg: #ffffff;
+  --bs-body-color: #14231f;
+  --bs-border-color: #dbe4e2;
+  --bs-body-font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --bs-body-font-size: 0.9rem;
+}

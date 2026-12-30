@@ -1,0 +1,11 @@
+main {
+  display: block;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+// Home already had its own page padding
+main ::ng-deep > app-home {
+  padding: 0;
+}

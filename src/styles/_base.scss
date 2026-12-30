@@ -1,0 +1,93 @@
+body {
+  background: var(--app-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+// Page container
+app-loading-layout,
+app-home {
+  display: block;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+h1, h2, h3, .page-title { font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 1.15rem; }
+h3 { font-size: 0.95rem; margin: 16px 0 8px; }
+
+// Home menu links
+app-home {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+
+  > a {
+    flex: 1 1 220px;
+    padding: 24px;
+    background: var(--app-surface);
+    border: 1px solid var(--app-border);
+    border-radius: var(--app-radius-lg);
+    box-shadow: var(--app-shadow);
+    color: var(--app-text);
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-decoration: none;
+
+    &:hover { border-color: var(--app-primary); color: var(--app-primary); }
+  }
+}
+
+// Detail and form pages become cards
+app-tenant-detail > .row,
+app-user-detail > .row,
+app-role-detail > .row,
+app-akun-detail > .row,
+app-jenis-akun-detail > .row,
+app-mapping-akun-detail > .row,
+app-subscription-detail > .row,
+app-subscription-create > form,
+app-subscription-edit > form {
+  padding: 16px 8px;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-lg);
+  box-shadow: var(--app-shadow);
+}
+
+// Toolbar above list tables
+.p-2:has(> app-search-bar) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-inline: 0 !important;
+
+  app-search-bar { flex: 1 1 260px; max-width: 420px; }
+
+  > a {
+    padding: 9px 16px;
+    border-radius: var(--app-radius);
+    background: var(--app-primary);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover { background: var(--app-primary-hover); }
+  }
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--app-primary);
+  outline-offset: 2px;
+}
+
+.link-detail { font-weight: 600; text-decoration: none; }
+.link-detail:hover { text-decoration: underline; }
+
+@media (max-width: 768px) {
+  app-loading-layout, app-home { padding: 14px; }
+  .row > .col-6 { width: 100%; }
+}

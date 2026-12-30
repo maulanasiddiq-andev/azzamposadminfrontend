@@ -1,0 +1,28 @@
+<button type="button" class="mobile-toggle" [attr.aria-expanded]="mobileOpen()"
+  (click)="mobileOpen.set(!mobileOpen())">
+  <i class="ri-menu-2-line"></i> {{ title() }}
+</button>
+
+<nav [class.open]="mobileOpen()" [attr.aria-label]="title()">
+  @for (group of items(); track group.label) {
+    <button type="button" class="group" [attr.aria-expanded]="isOpen(group)" (click)="toggle(group)">
+      @if (group.icon) { <i [class]="group.icon"></i> }
+      <span>{{ group.label }}</span>
+      <i class="ri-arrow-down-s-line chevron"></i>
+    </button>
+
+    <div class="drawer" [class.open]="isOpen(group)">
+      <div class="drawer-inner">
+        <div class="children">
+          @for (child of group.children; track child.label) {
+            @if (child.disabled) {
+              <span class="link disabled" title="Not available yet">{{ child.label }}</span>
+            } @else {
+              <a class="link" [routerLink]="child.link" routerLinkActive="active">{{ child.label }}</a>
+            }
+          }
+        </div>
+      </div>
+    </div>
+  }
+</nav>
