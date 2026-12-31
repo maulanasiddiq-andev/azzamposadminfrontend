@@ -1,9 +1,9 @@
-import { Location } from '@angular/common';
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { RecordStatus } from '../../../core/enums/record-status.enum';
 import { SubscriptionPlan } from '../../../core/models/subscription/subscription';
 import { SubscriptionService } from '../../../core/services/subscription/subscription-service';
 import { SubscriptionForm } from '../subscription-form/subscription-form';
+import { NavigationService } from '../../../core/services/navigation-service';
 
 @Component({
   imports: [SubscriptionForm],
@@ -13,7 +13,7 @@ import { SubscriptionForm } from '../subscription-form/subscription-form';
 })
 export class SubscriptionCreate implements OnInit {
   readonly #subscriptionService = inject(SubscriptionService);
-  readonly #location = inject(Location);
+  readonly #navigation = inject(NavigationService);
 
   readonly plan = signal<Partial<SubscriptionPlan> | null>(null);
   readonly errors = signal<string[]>([]);
@@ -34,7 +34,7 @@ export class SubscriptionCreate implements OnInit {
   onSave(plan: Partial<SubscriptionPlan>) {
     this.#subscriptionService.createSubscription(plan).subscribe((result) => {
       if (result.succeeded) {
-        this.#location.back();
+        this.#navigation.back('/subscription');
       } else {
         this.errors.set(result.messages);
       }

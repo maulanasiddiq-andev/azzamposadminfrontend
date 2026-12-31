@@ -1,12 +1,12 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { groupByCategory, SubscriptionPlan } from '../../../core/models/subscription/subscription';
 import { SubscriptionService } from '../../../core/services/subscription/subscription-service';
 import { InfoItem } from '../../../shared/info-item/info-item';
 import { InfoItemToggle } from '../../../shared/info-item-toggle/info-item-toggle';
 
 @Component({
-  imports: [InfoItem, InfoItemToggle],
+  imports: [InfoItem, InfoItemToggle, RouterLink],
   selector: 'app-subscription-detail',
   styleUrl: './subscription-detail.scss',
   templateUrl: './subscription-detail.html',

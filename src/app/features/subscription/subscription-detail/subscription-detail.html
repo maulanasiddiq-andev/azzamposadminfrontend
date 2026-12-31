@@ -1,4 +1,8 @@
 @if (subscription(); as plan) {
+  <div class="d-flex justify-content-end p-2">
+    <a class="btn btn-primary" routerLink="edit">Edit</a>
+  </div>
+  
   <div class="row m-0">
     <div class="col-6 pt-2">
       <app-info-item title="Nama" [value]="plan.nama" />
