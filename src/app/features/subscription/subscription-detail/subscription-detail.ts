@@ -1,7 +1,7 @@
-import { Component, inject, signal } from '@angular/core';
-import { SubscriptionService } from '../../../core/services/subscription/subscription-service';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { SubscriptionPlan } from '../../../core/models/subscription/subscription';
+import { groupByCategory, SubscriptionPlan } from '../../../core/models/subscription/subscription';
+import { SubscriptionService } from '../../../core/services/subscription/subscription-service';
 import { InfoItem } from '../../../shared/info-item/info-item';
 import { InfoItemToggle } from '../../../shared/info-item-toggle/info-item-toggle';
 
@@ -11,30 +11,18 @@ import { InfoItemToggle } from '../../../shared/info-item-toggle/info-item-toggl
   styleUrl: './subscription-detail.scss',
   templateUrl: './subscription-detail.html',
 })
-export class SubscriptionDetail {
+export class SubscriptionDetail implements OnInit {
   readonly #subscriptionService = inject(SubscriptionService);
-  private route = inject(ActivatedRoute);
-  id = this.route.snapshot.paramMap.get('id');
+  readonly #id = inject(ActivatedRoute).snapshot.paramMap.get('id')!;
 
-  subscription = signal<SubscriptionPlan | null>(null);
+  readonly subscription = signal<SubscriptionPlan | null>(null);
+  readonly groups = computed(() => groupByCategory(this.subscription()?.features));
 
   ngOnInit(): void {
-    this.subscription.set(null);
-  }
-
-  ngAfterViewInit(): void {
-    if (this.id) {
-      this.getSubscriptionById(this.id);
-    }
-  }
-
-  getSubscriptionById(id: string) {
-    this.#subscriptionService.getSubscriptionPlanById(id)
-      .subscribe((result) => {
-        console.log(result.data)
-        if (result.succeeded) {
-          this.subscription.set(result.data);
-        }
-      });
+    this.#subscriptionService.getSubscriptionPlanById(this.#id).subscribe((result) => {
+      if (result.succeeded) {
+        this.subscription.set(result.data);
+      }
+    });
   }
 }

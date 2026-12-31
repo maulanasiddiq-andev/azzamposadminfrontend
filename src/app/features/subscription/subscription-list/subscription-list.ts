@@ -234,6 +234,18 @@ export class SubscriptionList {
   //   })
   // }
 
+  deleteSubscriptionPlan(plan: SubscriptionPlan) {
+    if (!window.confirm(`Yakin ingin menghapus ${plan.nama}?`)) return;
+
+    this.#subscriptionPlanService.deleteSubscription(plan.subscriptionPlanId).subscribe((result) => {
+      if (result.succeeded) {
+        this.getSubscriptionPlans();
+      } else {
+        window.alert(result.messages.join('\n'));
+      }
+    });
+  }
+
   get fC() { return this.searchFilterForm.controls; }
 
   // openDetail(userId: string): void {

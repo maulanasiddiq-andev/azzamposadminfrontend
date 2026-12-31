@@ -1,58 +1,7 @@
-<!-- @if (subscription()) {
-  <div class="row m-">
-    <div class="col-6"></div>
-    
-    <div class="col-6">
-      <h2 class="m-0">Fitur</h2>
-      <hr>
-      @for (group of groupedFeatures(); track group.category) {
-        <h3>{{ group.category }}</h3>
+@for (error of errors(); track error) {
+  <div class="alert alert-danger m-2">{{ error }}</div>
+}
 
-        @for (feature of group.features; track feature) {
-          <p>{{ feature }}</p>
-        }
-      }
-    </div>
-  </div>
-} -->
-
-@if (subscription()) {
-  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="row">
-    <div class="col-6">
-      <h2 class="m-0">Plan</h2>
-      <hr>
-      <app-input-form name="Nama" titleInput="Nama" [disabled]="true" [valuetext]="subscription()?.nama" />
-
-      <app-button 
-        class="my-1 mx-1" 
-        [disabled]="!form.valid" 
-        [label]="'Simpan'" 
-        [type]="'submit'"
-        [fillButton]="'primary'" 
-        (click)="onSubmit()"
-      ></app-button>
-    </div>
-
-    <div class="col-6" formArrayName="features">
-      <h2 class="m-0">Fitur</h2>
-      <hr>
-
-      @for (group of groups(); track group.category) {
-        <h3>{{ group.category }}</h3>
-
-        @for (item of group.items; track item.index) {
-          <div class="form-check" [formGroupName]="item.index">
-            <input
-              class="form-check-input"
-              type="checkbox"
-              [id]="'feature-' + item.index"
-              formControlName="isSelected">
-            <label class="form-check-label" [for]="'feature-' + item.index">
-              {{ item.feature }}
-            </label>
-          </div>
-        }
-      }
-    </div>
-  </form>
+@if (plan(); as data) {
+  <app-subscription-form [plan]="data" (save)="onSave($event)" />
 }

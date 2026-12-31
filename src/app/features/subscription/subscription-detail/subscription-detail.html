@@ -1,14 +1,27 @@
-@if (subscription() != null) {
+@if (subscription(); as plan) {
   <div class="row m-0">
     <div class="col-6 pt-2">
-      <app-info-item [title]="'Nama'" [value]="subscription()?.nama"></app-info-item>
-      <app-info-item [title]="'Harga'" [value]="'Rp ' + subscription()?.harga"></app-info-item>
-      <app-info-item [title]="'Masa Aktif'" [value]="subscription()?.masaAktif + ' hari'"></app-info-item>
-      <app-info-item-toggle [title]="'Paket Trial'" [value]="subscription()?.isTrial"></app-info-item-toggle>
+      <app-info-item title="Nama" [value]="plan.nama" />
+      <app-info-item title="Harga" [value]="'Rp ' + plan.harga" />
+      <app-info-item title="Masa Aktif" [value]="plan.masaAktif + ' hari'" />
+      <app-info-item title="Deskripsi" [value]="plan.deskripsi" />
+      <app-info-item-toggle title="Paket Trial" [value]="plan.isTrial" />
     </div>
 
     <div class="col-6 pt-2">
-      
+      <h2 class="m-0">Fitur</h2>
+      <hr>
+
+      @for (group of groups(); track group.category) {
+        <h3>{{ group.category }}</h3>
+        <ul>
+          @for (item of group.items; track item.name) {
+            <li>{{ item.feature }}</li>
+          }
+        </ul>
+      } @empty {
+        <p class="text-muted">Belum ada fitur.</p>
+      }
     </div>
   </div>
 }
