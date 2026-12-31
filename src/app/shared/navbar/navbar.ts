@@ -4,6 +4,7 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/ro
 import { filter } from 'rxjs';
 import { AuthService } from '../../core/services/auth-service';
 import { NavItem } from './navbar.model';
+import { NavigationService } from '../../core/services/navigation-service';
 
 @Component({
   selector: 'app-navbar',
@@ -19,6 +20,7 @@ export class Navbar {
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly navigation = inject(NavigationService);
 
   // ---- customise per layout
   readonly items = input<NavItem[]>([]);
@@ -74,6 +76,7 @@ export class Navbar {
 
   logout() {
     this.closeAll();
+    this.navigation.clear();
     this.auth.logout(); // clears the token and goes to /login
   }
 

@@ -29,8 +29,9 @@
   <app-status-badge [value]="value"></app-status-badge>
 </ng-template>
 
-<ng-template #actionRow let-value="value">
-  <div class="d-flex flex-column justify-content-center position-relative h-100">
+<ng-template #actionRow let-row="row" let-value="value">
+  <div class="d-flex align-items-center gap-3 h-100">
     <a class="link-detail text-primary cursor-pointer m-0" routerLink="{{ value }}/edit">Edit</a>
+    <button type="button" class="btn btn-link text-danger p-0" (click)="deleteSubscriptionPlan(row)">Hapus</button>
   </div>
 </ng-template>

@@ -1,0 +1,75 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="row m-0">
+  <div class="col-6">
+    <h2 class="m-0">Plan</h2>
+    <hr>
+
+    <app-input-form
+      titleInput="Nama"
+      type="text"
+      [required]="true"
+      placeholder="Masukkan nama subscription plan"
+      errorMessage="Isi nama subscription plan terlebih dahulu"
+      [inputControl]="form.controls.nama"
+    />
+    <app-input-form
+      titleInput="Harga"
+      type="number"
+      [returnNumber]="true"
+      [required]="true"
+      placeholder="Masukkan harga subscription plan"
+      errorMessage="Isi harga subscription plan terlebih dahulu"
+      [inputControl]="form.controls.harga"
+    />
+    <app-input-form
+      titleInput="Masa Aktif"
+      type="number"
+      [returnNumber]="true"
+      [required]="true"
+      placeholder="Masukkan masa aktif subscription plan"
+      errorMessage="Isi masa aktif subscription plan terlebih dahulu"
+      [inputControl]="form.controls.masaAktif"
+    />
+    <app-toggle-status
+      label="Trial"
+      idToggle="isTrialToggle"
+      [labelCheckbox]="form.controls.isTrial.value ? 'Aktif' : 'Tidak Aktif'"
+      [isChecked]="form.controls.isTrial.value"
+      (isCheckedChange)="form.controls.isTrial.setValue($event); form.markAsDirty()"
+    />
+    <app-input-form
+      titleInput="Deskripsi"
+      type="text"
+      placeholder="Masukkan deskripsi"
+      [inputControl]="form.controls.deskripsi"
+    />
+
+    <app-button
+      class="my-1 mx-1"
+      label="Simpan"
+      type="submit"
+      fillButton="primary"
+      [disabled]="form.invalid"
+    />
+  </div>
+
+  <div class="col-6">
+    <h2 class="m-0">Fitur</h2>
+    <hr>
+
+    @for (group of groups(); track group.category) {
+      <h3>{{ group.category }}</h3>
+
+      @for (item of group.items; track item.name) {
+        <div class="form-check">
+          <input
+            class="form-check-input"
+            type="checkbox"
+            [id]="'feature-' + item.name"
+            [checked]="selected().has(item.name)"
+            (change)="toggleFeature(item.name)">
+          <label class="form-check-label" [for]="'feature-' + item.name">{{ item.feature }}</label>
+        </div>
+      }
+    }
+  </div>
+</form>

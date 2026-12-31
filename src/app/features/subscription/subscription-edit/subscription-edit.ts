@@ -1,121 +1,41 @@
-import { Component, computed, inject, signal } from '@angular/core';
-import { SubscriptionService } from '../../../core/services/subscription/subscription-service';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { SubscriptionPlanWithFeature } from '../../../core/models/subscription/subscription-with-feature';
-import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { InputFormComponent } from '../../../shared/input-form/input-form';
-import { ButtonComponent } from '../../../shared/button/button';
-import { Location } from '@angular/common';
-
-interface FeatureItem {
-  index: number;
-  feature: string;
-}
-
-interface FeatureGroup {
-  category: string;
-  items: FeatureItem[];
-}
+import { SubscriptionPlan } from '../../../core/models/subscription/subscription';
+import { SubscriptionService } from '../../../core/services/subscription/subscription-service';
+import { SubscriptionForm } from '../subscription-form/subscription-form';
+import { NavigationService } from '../../../core/services/navigation-service';
 
 @Component({
-  imports: [ReactiveFormsModule, InputFormComponent, ButtonComponent],
+  imports: [SubscriptionForm],
   selector: 'app-subscription-edit',
   styleUrl: './subscription-edit.scss',
   templateUrl: './subscription-edit.html',
 })
-export class SubscriptionEdit {
+export class SubscriptionEdit implements OnInit {
   readonly #subscriptionService = inject(SubscriptionService);
-  readonly #fb = inject(NonNullableFormBuilder);
-  readonly #location = inject(Location);
+  readonly #id = inject(ActivatedRoute).snapshot.paramMap.get('id')!;
+  readonly #navigation = inject(NavigationService);
 
-  private route = inject(ActivatedRoute);
-  id = this.route.snapshot.paramMap.get('id');
-
-  subscription = signal<SubscriptionPlanWithFeature | null>(null);
-  groups = signal<FeatureGroup[]>([]);
-
-  form = this.#fb.group({
-    nama: ['', Validators.required],
-    features: this.#fb.array([this.#fb.group({ isSelected: false })].slice(0, 0)),
-  });
+  readonly plan = signal<Partial<SubscriptionPlan> | null>(null);
+  readonly errors = signal<string[]>([]);
 
   ngOnInit(): void {
-    this.subscription.set(null);
-  }
-
-  ngAfterViewInit(): void {
-    if (this.id) {
-      this.getSubscriptionById(this.id);
-    }
-  }
-
-  getSubscriptionById(id: string) {
-    this.#subscriptionService.getSubscriptionPlanByIdWithFeature(id)
-      .subscribe((result) => {
-        if (result.succeeded) {
-          this.subscription.set(result.data);
-          this.buildForm(result.data)
-        }
-      });
-  }
-
-  private buildForm(plan: SubscriptionPlanWithFeature) {
-    const array = this.form.controls.features;
-    array.clear();
-
-    const map = new Map<string, FeatureItem[]>();
-
-    plan.features.forEach((f, index) => {
-      array.push(this.#fb.group({ isSelected: f.isSelected }));
-
-      const list = map.get(f.category) ?? [];
-      list.push({ index, feature: f.feature });
-      map.set(f.category, list);
+    this.#subscriptionService.getSubscriptionPlanByIdWithFeature(this.#id).subscribe((result) => {
+      if (result.succeeded) {
+        this.plan.set(result.data);
+      } else {
+        this.errors.set(result.messages);
+      }
     });
-
-    this.groups.set(
-      Array.from(map, ([category, items]) => ({ category, items }))
-    );
-
-    this.form.patchValue({ nama: plan.nama });
-    this.form.markAsPristine();
   }
 
-  groupedFeatures = computed(() => {
-    const groups = new Map<string, string[]>();
-
-    for (const { category, feature } of this.subscription()?.features ?? []) {
-      const list = groups.get(category);
-
-      if (!list) {
-        groups.set(category, [feature]);
-      } else if (list[list.length - 1] !== feature) {
-        list.push(feature);
+  onSave(plan: Partial<SubscriptionPlan>) {
+    this.#subscriptionService.updateSubscription(this.#id, plan).subscribe((result) => {
+      if (result.succeeded) {
+        this.#navigation.back('/subscription');
+      } else {
+        this.errors.set(result.messages);
       }
-    }
-
-    return Array.from(groups, ([category, features]) => ({ category, features }));
-  });
-
-  onSubmit() {
-    const plan = this.subscription();
-    if (!plan || this.form.invalid) return;
-
-    const { nama, features } = this.form.getRawValue();
-
-    const payload: SubscriptionPlanWithFeature = {
-      ...plan,
-      nama,
-      features: plan.features.map((f, i) => ({
-        ...f,
-        isSelected: features[i].isSelected,
-      })),
-    };
-
-    this.#subscriptionService.updateFeatures(this.id!, payload).subscribe((res) => {
-      if (res.succeeded) {
-        this.#location.back();
-      }
-    })
+    });
   }
 }
